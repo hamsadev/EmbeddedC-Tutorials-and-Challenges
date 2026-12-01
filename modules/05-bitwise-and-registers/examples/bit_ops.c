@@ -83,8 +83,8 @@ bool stm32BsrrApply(uint32_t *odrReg, uint32_t bsrrValue) {
         return false;
     }
     /* Upper 16 bits [31:16] reset ODR bits; lower 16 bits [15:0] set ODR bits (Set wins on collision) */
-    uint32_t resetMask = (bsrrValue >> 16U) & 0xFFFFUL;
-    uint32_t setMask = bsrrValue & 0xFFFFUL;
+    uint32_t resetMask = (bsrrValue >> 16U) & UINT32_C(0xFFFF);
+    uint32_t setMask = bsrrValue & UINT32_C(0xFFFF);
     *odrReg = (*odrReg & ~resetMask) | setMask;
     return true;
 }

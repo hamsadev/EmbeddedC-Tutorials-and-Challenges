@@ -4,7 +4,7 @@
 #include <stdio.h>
 
 #define ADC_MAX_COUNTS        1023U
-#define ADC_REF_MILLIVOLTS    5000UL
+#define ADC_REF_MILLIVOLTS    UINT32_C(5000)
 #define OVER_TEMP_THRESHOLD_C 75
 
 bool isAdcSampleValid(uint16_t rawAdc) {
