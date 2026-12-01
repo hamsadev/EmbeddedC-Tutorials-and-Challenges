@@ -267,7 +267,7 @@ bool atomicSampleRead(AtomicSensorSample *outSample);
 ```
 
 </div>
-- **شرایط مرزی:** در صورت `NULL` بودن اشاره‌گر مقدار `false` برگرداند.
+- **شرایط مرزی:** در صورت `NULL` بودن اشاره‌گر مقدار `false` برگرداند..
 
 ### تمرین ۲ (مقدماتی - بارم ۳): بررسی انقضای مهلت زمانی (`hasTimeoutExpired`)
 تابعی بنویسید که با تفریق بدون علامت بررسی کند آیا از `startTickMs` تا `nowTickMs` حداقل `timeoutMs` گذشته است یا نه:

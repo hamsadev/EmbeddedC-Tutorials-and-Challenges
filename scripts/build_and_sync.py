@@ -34,6 +34,41 @@ OUTPUT_PATTERN = re.compile(
     re.DOTALL,
 )
 
+# simavr writes ANSI colour escapes around UART lines and prefixes its own
+# diagnostics (ELF loader, UART config, timer trace, graceful-quit notice).
+ANSI_ESCAPE = re.compile(r"\x1b\[[0-9;]*[A-Za-z]")
+SIMAVR_NOISE_PREFIXES = (
+    "Loaded ",
+    "simavr:",
+    "UART:",
+    "TIMER:",
+    "Starting ",
+    "AVR_MMCU",
+    "IRQ",
+    "^C",
+)
+
+
+def clean_simavr_output(text: str) -> str:
+    """Extract the firmware's own UART lines from raw simavr output.
+
+    simavr >= 1.6 sends the simulated UART to stderr (its logger routes
+    LOG_OUTPUT and below to stderr) and renders the CR/LF control bytes of
+    each line as trailing '.' characters, so captured text must be normalised
+    before it can be compared with the curated README blocks.
+    """
+    text = ANSI_ESCAPE.sub("", text)
+    lines: list[str] = []
+    for raw in text.replace("\r\n", "\n").split("\n"):
+        line = raw.rstrip()
+        if not line or line.startswith(SIMAVR_NOISE_PREFIXES):
+            continue
+        # Drop the '.' characters simavr substitutes for the line terminator.
+        line = line.rstrip(".")
+        if line:
+            lines.append(line)
+    return "\n".join(lines)
+
 
 def run_cmd(
     cmd: list[str],
@@ -113,17 +148,26 @@ def build_avr_targets(run_sim: bool = False) -> dict[str, str]:
             if run_sim and target.get("simavr", False):
                 if not shutil.which("simavr"):
                     raise RuntimeError("simavr requested but not found on PATH")
-                proc = run_cmd(
-                    ["simavr", "-m", "atmega328p", "-f", "16000000", str(elf_path)],
-                    capture=True,
-                    timeout=15,
-                )
-                expected = target.get("expect")
-                if expected and expected not in proc.stdout:
-                    raise RuntimeError(
-                        f"simavr output for '{name}' missing expected '{expected}'. Got:\n{proc.stdout}"
+                try:
+                    proc = run_cmd(
+                        ["simavr", "-m", "atmega328p", "-f", "16000000", str(elf_path)],
+                        capture=True,
+                        timeout=20,
                     )
-                outputs[name] = proc.stdout.strip()
+                except subprocess.TimeoutExpired as exc:
+                    raise RuntimeError(
+                        f"simavr simulation for '{name}' did not terminate within the timeout"
+                    ) from exc
+                # simavr emits the firmware UART on stderr (v1.6) or stdout
+                # (newer); merge both and strip simavr's own noise/colouring so
+                # the result matches the curated README output blocks.
+                captured = clean_simavr_output(proc.stdout + proc.stderr)
+                expected = target.get("expect")
+                if expected and expected not in captured:
+                    raise RuntimeError(
+                        f"simavr output for '{name}' missing expected '{expected}'. Got:\n{captured}"
+                    )
+                outputs[name] = captured
 
     return outputs
 
