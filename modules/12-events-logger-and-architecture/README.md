@@ -233,11 +233,11 @@ void logMessage(LogLevel level, const char *file, uint32_t line, const char *fmt
 <div dir="ltr">
 
 ```text
-[INF] m12_events_and_architecture_demo.c:20 | Dispatcher: keyId=1 pressed=YES -> LED=ON
-[ERR] m12_events_and_architecture_demo.c:26 | Dispatcher: sensor=2 over-temp=85 C
+[INF] m12_events_and_architecture_demo.c:19 | Dispatcher: keyId=1 pressed=YES -> LED=ON
+[ERR] m12_events_and_architecture_demo.c:24 | Dispatcher: sensor=2 over-temp=85 C
 CallbackUnion slot 0 executed
 CallbackUnion slot 1 executed
-[ERR] embedded_assert.c:32 | ASSERT FAILED at m12_events_and_architecture_demo.c:77 (sensorRangeMv <= 5000)
+[ERR] embedded_assert.c:32 | ASSERT FAILED at m12_events_and_architecture_demo.c:75 (sensorRangeMv <= 5000)
 SafeState active: LED forced OFF (ready for WDT/IWDG reset)
 ```
 

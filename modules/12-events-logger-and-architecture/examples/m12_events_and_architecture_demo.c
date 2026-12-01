@@ -14,16 +14,14 @@ static void handleKeyEvent(const SystemEvent *ev, void *ctx) {
     if (ev->data.key.pressed && led != NULL) {
         ledToggle(led);
     }
-    LOG_INFO("Dispatcher: keyId=%" PRIu8 " pressed=%s -> LED=%s",
-             ev->data.key.keyId,
-             ev->data.key.pressed ? "YES" : "NO",
-             (led != NULL && ledIsOn(led)) ? "ON" : "OFF");
+    const char *pressedStr = ev->data.key.pressed ? "YES" : "NO";
+    const char *ledStr = (led != NULL && ledIsOn(led)) ? "ON" : "OFF";
+    LOG_INFO("Dispatcher: keyId=%" PRIu8 " pressed=%s -> LED=%s", ev->data.key.keyId, pressedStr, ledStr);
 }
 
 static void handleSensorAlert(const SystemEvent *ev, void *ctx) {
     (void)ctx;
-    LOG_ERROR("Dispatcher: sensor=%" PRIu8 " over-temp=%" PRId16 " C",
-              ev->data.sensor.sensorId, ev->data.sensor.tempCelsius);
+    LOG_ERROR("Dispatcher: sensor=%" PRIu8 " over-temp=%" PRId16 " C", ev->data.sensor.sensorId, ev->data.sensor.tempCelsius);
 }
 
 static void cbAlpha(void) {
