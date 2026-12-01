@@ -1,0 +1,56 @@
+#include "../examples/bit_ops.h"
+
+#include <avr/interrupt.h>
+#include <avr/io.h>
+#include <avr/sleep.h>
+#include <stdio.h>
+
+static int uartPutChar(char ch, FILE *stream) {
+    (void)stream;
+    if (ch == '\n') {
+        uartPutChar('\r', stream);
+    }
+    while ((UCSR0A & (uint8_t)(1U << UDRE0)) == 0U) {
+    }
+    UDR0 = (uint8_t)ch;
+    return 0;
+}
+
+static void uartInit9600(void) {
+    UBRR0H = 0U;
+    UBRR0L = 103U;
+    UCSR0B = (uint8_t)(1U << TXEN0);
+    UCSR0C = (uint8_t)((1U << UCSZ01) | (1U << UCSZ00));
+}
+
+static void uartFlush(void) {
+    while ((UCSR0A & (uint8_t)(1U << TXC0)) == 0U) {
+    }
+}
+
+static FILE uartStdout = FDEV_SETUP_STREAM(uartPutChar, NULL, _FDEV_SETUP_WRITE);
+
+int main(void) {
+    uartInit9600();
+    stdout = &uartStdout;
+
+    uint8_t ddrShadow = 0U;
+    uint8_t portShadow = 0U;
+    regSetBit8(&ddrShadow, 5U);
+    regSetBit8(&portShadow, 5U);
+    DDRB = ddrShadow;
+    PORTB = portShadow;
+
+    SensorConfig cfg = {.channel = 5U, .gain = 2U, .mode = 3U, .enabled = true};
+    uint16_t packed = 0U;
+    packSensorConfig(&cfg, &packed);
+
+    printf("AVR Bitwise: PORTB=0x%02X cfg=0x%04X\n",
+           (unsigned int)PORTB, (unsigned int)packed);
+
+    uartFlush();
+    cli();
+    SMCR = (uint8_t)((uint8_t)(SLEEP_MODE_PWR_DOWN) | (uint8_t)(1U << SE));
+    sleep_cpu();
+    return 0;
+}

@@ -1,25 +1,29 @@
 <div dir="rtl">
 
-# آموزش و تمرین‌های Embedded C پیشرفته (`Windows → AVR`)
+# آموزش و تمرین‌های Embedded C پیشرفته (`Host → AVR / ARM STM32`)
 
-خب دوستان، خوش اومدید به دوره عملی و پروژه‌محور **زبان C در سیستم‌های نهفته (`Embedded C`)**! توی این مسیر قدم‌به‌قدم از مفاهیم پایه حافظه و اشاره‌گر روی **ویندوز** شروع می‌کنیم، با ساختارهای داده و پروتکل‌های باینری جلو میریم، و در نهایت به جایی می‌رسیم که یه معماری تمیز و صنعتی شامل **لایه انتزاع سخت‌افزار (`HAL`)**، درایورهای غیرمسدودکننده و سیستم رویدادمحور رو روی میکروکنترلر **AVR (`ATmega328P`)** اجرا می‌کنیم.
+خب دوستان، خوش اومدید به دوره عملی و پروژه‌محور **زبان C در سیستم‌های نهفته (`Embedded C`)**! توی این مسیر قدم‌به‌قدم از مفاهیم پایه حافظه و اشاره‌گر روی **کامپیوتر (Host)** شروع می‌کنیم، با ساختارهای داده، عملیات بیتی و پروتکل‌های باینری جلو میریم، و در نهایت به جایی می‌رسیم که یه معماری تمیز و صنعتی شامل **وقفه‌ها و اتمیسیتی**، **لایه انتزاع سخت‌افزار (`HAL`)**، درایورهای غیرمسدودکننده، سیستم رویدادمحور و `Watchdog` رو روی **AVR (`ATmega328P`)** اجرا می‌کنیم (همراه با نکات تطبیقی کامل برای **ARM Cortex-M / STM32**).
 
 > قبل از شروع کدزدن، حتماً یه نگاه به [راهنمای سبک و استانداردهای کدنویسی (`STYLE_GUIDE.md`)](./STYLE_GUIDE.md) بندازید تا از اول کدهامون یکدست و تمیز باشه.
 
 ---
 
-## نقشه مسیر دوره (۸ ماژول از ویندوز تا AVR)
+## نقشه مسیر دوره (۱۲ ماژول از Host تا Firmware واقعی)
 
 | فصل | عنوان و لینک درس | موضوعات و دستاوردهای عملی |
 |---|---|---|
-| **۰۱** | [استاندارد کد خوب و قابلیت حمل](./modules/01-code-quality/README.md) | ۸ ویژگی کد مهندسی، `<stdint.h>`، `<stdbool.h>`، جلوگیری از سرریز بین ویندوز و AVR، فلگ‌های سخت‌گیرانه کامپایلر |
-| **۰۲** | [نقشه حافظه و اشاره‌گرهای پایه](./modules/02-memory-and-pointers/README.md) | ۶ مولفه متغیر (`Compile-Time` vs `Run-Time`)، بخش‌های حافظه (`.text`, `.rodata`, `.data`, `.bss`, Stack/Heap)، معماری هاروارد، باس سیستم، اشاره‌گرها، آرایه‌ها و رشته‌ها با `const` |
+| **۰۱** | [استاندارد کد خوب و قابلیت حمل](./modules/01-code-quality/README.md) | ۸ ویژگی کد مهندسی، `<stdint.h>`، `<stdbool.h>`، مقایسه عرض `int` بین PC، AVR و STM32 |
+| **۰۲** | [نقشه حافظه و اشاره‌گرهای پایه](./modules/02-memory-and-pointers/README.md) | ۶ مولفه متغیر (`Compile-Time` vs `Run-Time`)، بخش‌های حافظه، هاروارد AVR در برابر فضای ۴GB در ARM/STM32، اشاره‌گرها و رشته‌ها |
 | **۰۳** | [اشاره‌گرهای پیشرفته](./modules/03-advanced-pointers/README.md) | اشاره‌گر عمومی `void *`، اشاره‌گر به اشاره‌گر (`**`)، مدیریت امن `realloc`، قوانین Alignment و Strict Aliasing |
-| **۰۴** | [داده‌های ساخت‌یافته و Alignment](./modules/04-structured-data/README.md) | `struct` و `typedef`، کد خطا با `enum`، پروژه دیتابیس دانشجو، بهینه‌سازی Padding/Alignment و `#pragma pack` |
-| **۰۵** | [سریالسازی و دیسریالسازی داده](./modules/05-serialization/README.md) | بسته‌بندی باینری Byte-Shift در برابر Overlay، Endianness و انتقال داده یکسان بین ویندوز و AVR |
-| **۰۶** | [ماژولارسازی، کلاس‌های حافظه و `volatile`](./modules/06-modular-c-and-qualifiers/README.md) | Header Guard، ماکروهای `do-while(0)`، `_Static_assert`، `static`/`extern`، `const` و `volatile` برای رجیسترهای سخت‌افزار |
-| **۰۷** | [انتزاع سخت‌افزار (`HAL`) و درایورهای `LED`/`Key`](./modules/07-hal-and-drivers/README.md) | طراحی `hal_gpio` دوهدفه (ویندوز + AVR)، نگاشت `GpioPort *`، درایور `LED` و ماشین حالت غیرمسدودکننده `Key` |
-| **۰۸** | [اشاره‌گر به تابع، رویدادها و لاگر پورتابل](./modules/08-function-pointers-and-events/README.md) | Callback در درایور `Key`، مدیریت رویداد با `union` + جدول توابع، و لاگر `<stdarg.h>` با `__FILE__`/`__LINE__` |
+| **۰۴** | [داده‌های ساخت‌یافته و Alignment](./modules/04-structured-data/README.md) | `struct` و `typedef`، کد خطا با `enum`، پروژه دیتابیس دانشجو، Padding/Alignment و `HardFault` در ARM Cortex-M |
+| **۰۵** | [عملیات بیتی، رجیسترها و تله `Bit-Fields`](./modules/05-bitwise-and-registers/README.md) | ماسک و شیفت بیتی ایمن، Promotion در AVR ۱۶بیتی، ممنوعیت `Bit-fields` در I/O و رجیستر اتمیک `GPIOx->BSRR` در STM32 |
+| **۰۶** | [سریالسازی و دیسریالسازی داده](./modules/06-serialization/README.md) | بسته‌بندی باینری Byte-Shift در برابر Overlay، Endianness و انتقال داده یکسان بین PC، AVR و STM32 |
+| **۰۷** | [ماژولارسازی، `static inline`، `volatile` و `PROGMEM`](./modules/07-modular-c-and-qualifiers/README.md) | Header Guard، `do-while(0)`، `static inline` vs ماکرو، ماتریس ۴تایی `const`/`volatile` و `PROGMEM` در AVR مقابل Flash در STM32 |
+| **۰۸** | [وقفه‌ها، اتمیسیتی، صف `ISR` و تایمر `1 ms`](./modules/08-interrupts-atomicity-and-timing/README.md) | جلوگیری از `Torn Read` با Critical Section (`SREG` vs `PRIMASK`/`__DMB()`)، صف حلقوی `ISR ↔ Main` و تایمر `1 ms` (`Timer0` vs `SysTick`) |
+| **۰۹** | [انتزاع سخت‌افزار (`HAL`) و کنترل `GPIO`](./modules/09-hal-and-drivers/README.md) | طراحی `hal_gpio` چندهدفه (`win`/`avr`)، نگاشت `GpioPort *` و مقایسه با `GPIO_TypeDef` / `BSRR` در STM32 |
+| **۱۰** | [طراحی کتابخانه `Semi-OOP` و الگوی ۲بیتی کلید](./modules/10-semi-oop-and-library-design/README.md) | متدولوژی `App-First → .h → .c`، الگوی ۲بیتی `00/01/11/10`، `LED`/`Key` با `1 ms Tick` و ۳ مدل حافظه (`Single` / `External` / `Internal Pool`) |
+| **۱۱** | [اشاره‌گر به تابع، `Callback` و `Polymorphism` درایورها](./modules/11-callbacks-and-polymorphic-drivers/README.md) | تبدیل Polling به `KeyCallback` و درایورهای چندریختی با `DriverOps` / `VTable` (`ByteStream`) |
+| **۱۲** | [رویدادها، لاگر پورتابل و معماری نهایی Firmware](./modules/12-events-logger-and-architecture/README.md) | Tagged `union` + جدول توابع، لاگر `<stdarg.h>` و معماری `Superloop` + `Watchdog` (`wdt`/`IWDG`) + `EMBEDDED_ASSERT` |
 
 ---
 

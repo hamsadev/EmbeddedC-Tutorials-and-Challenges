@@ -1,0 +1,16 @@
+{
+  "targets": [
+    {
+      "name": "avr_m06_serialization",
+      "sources": [
+        "avr_main.c",
+        "../examples/telemetry_codec.c"
+      ],
+      "includes": [
+        "../examples"
+      ],
+      "simavr": true,
+      "expect": "AVR Wire: 2A 13 79 FF 83 01 02 03 04"
+    }
+  ]
+}

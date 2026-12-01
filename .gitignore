@@ -1,5 +1,6 @@
 build/
 build-avr/
+build-docs/
 *.exe
 *.elf
 *.hex

@@ -1,0 +1,18 @@
+{
+  "targets": [
+    {
+      "name": "avr_m08_timer_tick",
+      "sources": [
+        "avr_main.c",
+        "../examples/critical_section_avr.c",
+        "../examples/spsc_ring.c",
+        "../examples/sys_tick.c"
+      ],
+      "includes": [
+        "../examples"
+      ],
+      "simavr": true,
+      "expect": "AVR Timer0 Tick: elapsed=5 ms, rx=A1 B2"
+    }
+  ]
+}

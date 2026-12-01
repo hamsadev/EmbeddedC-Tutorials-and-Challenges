@@ -1,0 +1,16 @@
+{
+  "targets": [
+    {
+      "name": "avr_m07_qualifiers",
+      "sources": [
+        "avr_main.c",
+        "../examples/counter_module.c"
+      ],
+      "includes": [
+        "../examples"
+      ],
+      "simavr": true,
+      "expect": "AVR Qualifiers v1: PORTB=0x20 ops=2 cnt=1 flash=F"
+    }
+  ]
+}

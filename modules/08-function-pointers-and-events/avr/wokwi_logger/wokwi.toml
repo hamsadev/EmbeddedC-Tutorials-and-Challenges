@@ -1,4 +1,0 @@
-[wokwi]
-version = 1
-firmware = "../../../../build-avr/avr_m08_logger.hex"
-elf = "../../../../build-avr/avr_m08_logger.elf"

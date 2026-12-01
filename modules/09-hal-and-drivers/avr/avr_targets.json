@@ -1,0 +1,16 @@
+{
+  "targets": [
+    {
+      "name": "avr_m09_gpio",
+      "sources": [
+        "avr_gpio_main.c",
+        "../examples/hal_gpio_avr.c"
+      ],
+      "includes": [
+        "../examples"
+      ],
+      "simavr": true,
+      "expect": "AVR GPIO: PORTB=0x30"
+    }
+  ]
+}

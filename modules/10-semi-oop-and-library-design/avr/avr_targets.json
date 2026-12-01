@@ -1,0 +1,31 @@
+{
+  "targets": [
+    {
+      "name": "avr_m10_led",
+      "sources": [
+        "avr_led_main.c",
+        "../../09-hal-and-drivers/examples/hal_gpio_avr.c",
+        "../examples/led.c"
+      ],
+      "includes": [
+        "../examples",
+        "../../09-hal-and-drivers/examples"
+      ],
+      "simavr": false
+    },
+    {
+      "name": "avr_m10_key",
+      "sources": [
+        "avr_key_main.c",
+        "../../09-hal-and-drivers/examples/hal_gpio_avr.c",
+        "../examples/led.c",
+        "../examples/key.c"
+      ],
+      "includes": [
+        "../examples",
+        "../../09-hal-and-drivers/examples"
+      ],
+      "simavr": false
+    }
+  ]
+}

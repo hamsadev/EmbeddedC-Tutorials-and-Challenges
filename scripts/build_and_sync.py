@@ -104,7 +104,11 @@ def build_avr_targets(run_sim: bool = False) -> dict[str, str]:
             if shutil.which("avr-objcopy"):
                 run_cmd(["avr-objcopy", "-O", "ihex", "-R", ".eeprom", str(elf_path), str(hex_path)])
             if shutil.which("avr-size"):
-                run_cmd(["avr-size", "--mcu=atmega328p", "--format=avr", str(elf_path)])
+                size_help = subprocess.run(["avr-size", "--help"], text=True, capture_output=True)
+                if "--mcu=" in size_help.stdout:
+                    run_cmd(["avr-size", "--mcu=atmega328p", "--format=avr", str(elf_path)])
+                else:
+                    run_cmd(["avr-size", str(elf_path)])
 
             if run_sim and target.get("simavr", False):
                 if not shutil.which("simavr"):

@@ -1,7 +1,8 @@
 site_name: آموزش Embedded C پیشرفته (Windows → AVR)
 site_description: مرجع جامع، پورتابل و استاندارد C11 از مبانی اشاره‌گر تا HAL و معماری رویدادمحور
 repo_url: https://github.com/hamsadev/EmbeddedC-Tutorials-and-Challenges
-docs_dir: .
+docs_dir: build-docs
+site_dir: site
 
 hooks:
   - scripts/mkdocs_hooks.py
@@ -10,18 +11,7 @@ extra_css:
   - docs_assets/extra.css
 
 exclude_docs: |
-  .agents/
-  build/
-  build-avr/
-  openspec/
-  scripts/
-  .github/
-  .devcontainer/
-  **/examples/*.c
-  **/examples/*.h
-  **/tests/*.c
   **/avr/**
-  CMakeLists.txt
 
 theme:
   name: material
@@ -60,7 +50,11 @@ nav:
       - ۰۲. نقشه حافظه و اشاره‌گر: modules/02-memory-and-pointers/README.md
       - ۰۳. اشاره‌گرهای پیشرفته: modules/03-advanced-pointers/README.md
       - ۰۴. داده‌های ساخت‌یافته و Alignment: modules/04-structured-data/README.md
-      - ۰۵. سریالسازی پورتابل: modules/05-serialization/README.md
-      - ۰۶. ماژولارسازی و زبان سخت‌افزار: modules/06-modular-c-and-qualifiers/README.md
-      - ۰۷. HAL و درایورهای LED/Key: modules/07-hal-and-drivers/README.md
-      - ۰۸. اشاره‌گر به تابع، رویدادها و لاگر: modules/08-function-pointers-and-events/README.md
+      - ۰۵. عملیات بیتی و رجیسترها: modules/05-bitwise-and-registers/README.md
+      - ۰۶. سریالسازی پورتابل: modules/06-serialization/README.md
+      - ۰۷. ماژولارسازی، `PROGMEM` و `volatile`: modules/07-modular-c-and-qualifiers/README.md
+      - ۰۸. وقفه‌ها، اتمیسیتی و تایمر `1 ms`: modules/08-interrupts-atomicity-and-timing/README.md
+      - ۰۹. HAL و کنترل پورتابل GPIO: modules/09-hal-and-drivers/README.md
+      - ۱۰. طراحی کتابخانه Semi-OOP و الگوی ۲بیتی: modules/10-semi-oop-and-library-design/README.md
+      - ۱۱. Callback و Polymorphism در درایورها: modules/11-callbacks-and-polymorphic-drivers/README.md
+      - ۱۲. رویدادها، لاگر و معماری Firmware: modules/12-events-logger-and-architecture/README.md

@@ -1,0 +1,16 @@
+{
+  "targets": [
+    {
+      "name": "avr_m05_bitwise",
+      "sources": [
+        "avr_main.c",
+        "../examples/bit_ops.c"
+      ],
+      "includes": [
+        "../examples"
+      ],
+      "simavr": true,
+      "expect": "AVR Bitwise: PORTB=0x20 cfg=0x02E5"
+    }
+  ]
+}
