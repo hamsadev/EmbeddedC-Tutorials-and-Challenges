@@ -1,0 +1,3 @@
+add_module_example(m01_int_overflow_trap examples/m01_int_overflow_trap.c)
+add_module_example(m01_good_code_sensor examples/m01_good_code_sensor.c)
+add_module_test(test_m01_portability tests/test_m01_portability.c)

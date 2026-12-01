@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "author": "EmbeddedC Course",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "wokwi-arduino-uno", "id": "uno", "top": 0, "left": 0, "attrs": {} }
+  ],
+  "connections": [
+    [ "uno:0", "$serialMonitor:TX", "", [] ],
+    [ "uno:1", "$serialMonitor:RX", "", [] ]
+  ]
+}

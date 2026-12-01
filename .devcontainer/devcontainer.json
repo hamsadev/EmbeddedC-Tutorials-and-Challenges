@@ -1,0 +1,17 @@
+{
+  "name": "Embedded C Portable Lab (Host + AVR)",
+  "image": "mcr.microsoft.com/devcontainers/cpp:1-ubuntu-24.04",
+  "features": {
+    "ghcr.io/devcontainers/features/python:1": {}
+  },
+  "postCreateCommand": "sudo apt-get update && sudo apt-get install -y cmake ninja-build gcc-avr avr-libc simavr",
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "ms-vscode.cpptools",
+        "ms-vscode.cmake-tools",
+        "wokwi.wokwi-vscode"
+      ]
+    }
+  }
+}

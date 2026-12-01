@@ -1,0 +1,66 @@
+site_name: آموزش Embedded C پیشرفته (Windows → AVR)
+site_description: مرجع جامع، پورتابل و استاندارد C11 از مبانی اشاره‌گر تا HAL و معماری رویدادمحور
+repo_url: https://github.com/hamsadev/EmbeddedC-Tutorials-and-Challenges
+docs_dir: .
+
+hooks:
+  - scripts/mkdocs_hooks.py
+
+extra_css:
+  - docs_assets/extra.css
+
+exclude_docs: |
+  .agents/
+  build/
+  build-avr/
+  openspec/
+  scripts/
+  .github/
+  .devcontainer/
+  **/examples/*.c
+  **/examples/*.h
+  **/tests/*.c
+  **/avr/**
+  CMakeLists.txt
+
+theme:
+  name: material
+  language: fa
+  features:
+    - navigation.sections
+    - navigation.expand
+    - content.code.copy
+  palette:
+    - scheme: default
+      primary: indigo
+      accent: teal
+      toggle:
+        icon: material/brightness-7
+        name: حالت تیره
+    - scheme: slate
+      primary: indigo
+      accent: teal
+      toggle:
+        icon: material/brightness-4
+        name: حالت روشن
+
+markdown_extensions:
+  - admonition
+  - pymdownx.details
+  - pymdownx.superfences
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - tables
+
+nav:
+  - خانه: README.md
+  - راهنمای سبک کدنویسی: STYLE_GUIDE.md
+  - ماژول‌ها:
+      - ۰۱. استاندارد کد خوب: modules/01-code-quality/README.md
+      - ۰۲. نقشه حافظه و اشاره‌گر: modules/02-memory-and-pointers/README.md
+      - ۰۳. اشاره‌گرهای پیشرفته: modules/03-advanced-pointers/README.md
+      - ۰۴. داده‌های ساخت‌یافته و Alignment: modules/04-structured-data/README.md
+      - ۰۵. سریالسازی پورتابل: modules/05-serialization/README.md
+      - ۰۶. ماژولارسازی و زبان سخت‌افزار: modules/06-modular-c-and-qualifiers/README.md
+      - ۰۷. HAL و درایورهای LED/Key: modules/07-hal-and-drivers/README.md
+      - ۰۸. اشاره‌گر به تابع، رویدادها و لاگر: modules/08-function-pointers-and-events/README.md

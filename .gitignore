@@ -1,2 +1,8 @@
-Answers/Function Pointer/3/3.depend
-Answers/Function Pointer/3/obj/
+build/
+build-avr/
+*.exe
+*.elf
+*.hex
+*.o
+__pycache__/
+site/

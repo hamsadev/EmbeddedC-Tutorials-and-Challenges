@@ -1,0 +1,3 @@
+add_module_example(m03_void_pointer_generic examples/m03_void_pointer_generic.c)
+add_module_example(m03_double_pointer_and_aliasing examples/m03_double_pointer_and_aliasing.c)
+add_module_test(test_m03_advanced_pointers tests/test_m03_advanced_pointers.c)

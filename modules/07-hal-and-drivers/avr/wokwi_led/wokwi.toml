@@ -1,0 +1,4 @@
+[wokwi]
+version = 1
+firmware = "../../../../build-avr/avr_m07_led.hex"
+elf = "../../../../build-avr/avr_m07_led.elf"

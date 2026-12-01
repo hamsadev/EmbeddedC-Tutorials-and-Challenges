@@ -1,0 +1,24 @@
+name: CI Build & Test (Host + AVR)
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install toolchains (Host + AVR + simavr)
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y cmake ninja-build gcc gcc-avr avr-libc simavr python3
+
+      - name: Build Host targets, run tests, compile AVR, simulate, and check README output sync
+        run: |
+          python3 scripts/build_and_sync.py --avr --simavr --check-sync

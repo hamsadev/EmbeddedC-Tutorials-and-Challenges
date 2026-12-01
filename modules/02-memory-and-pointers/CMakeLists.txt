@@ -1,0 +1,3 @@
+add_module_example(m02_memory_map_and_bus examples/m02_memory_map_and_bus.c)
+add_module_example(m02_arrays_and_strings examples/m02_arrays_and_strings.c)
+add_module_test(test_m02_pointers tests/test_m02_pointers.c)

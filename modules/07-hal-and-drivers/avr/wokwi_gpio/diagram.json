@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "author": "EmbeddedC Course",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "wokwi-arduino-uno", "id": "uno", "top": 0, "left": 0, "attrs": {} },
+    { "type": "wokwi-led", "id": "led1", "top": -100, "left": 140, "attrs": { "color": "green" } },
+    { "type": "wokwi-resistor", "id": "r1", "top": -40, "left": 140, "attrs": { "value": "220" } }
+  ],
+  "connections": [
+    [ "uno:13", "r1:1", "green", [ "v0" ] ],
+    [ "r1:2", "led1:A", "green", [ "v0" ] ],
+    [ "led1:C", "uno:GND.1", "black", [ "v0" ] ],
+    [ "uno:0", "$serialMonitor:TX", "", [] ],
+    [ "uno:1", "$serialMonitor:RX", "", [] ]
+  ]
+}
